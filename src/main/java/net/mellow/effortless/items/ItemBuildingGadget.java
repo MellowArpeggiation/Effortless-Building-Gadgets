@@ -492,7 +492,7 @@ public class ItemBuildingGadget extends ItemFlintAndSteel implements IItemRender
     public void chargeBattery(ItemStack stack, long power) {
         if (stack.stackTagCompound == null) stack.stackTagCompound = new NBTTagCompound();
         int energy = stack.stackTagCompound.getInteger("energy");
-        energy += Math.max(1, Math.round(power / Config.conversionHEtoRF));
+        energy += Math.max(0, Math.min(Math.round(power / Config.conversionHEtoRF), getMaxEnergyStored(stack) - energy));
         setEnergy(stack, energy);
     }
 
